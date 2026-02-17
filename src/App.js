@@ -3,7 +3,7 @@ import "./App.css";
 
 function App() {
 
-  // Load from localStorage
+  
   const [transactions, setTransactions] = useState(() => {
     const saved = localStorage.getItem("transactions");
     return saved ? JSON.parse(saved) : [];
@@ -13,12 +13,12 @@ function App() {
   const [amount, setAmount] = useState("");
   const [type, setType] = useState("income");
 
-  // Save to localStorage
+  
   useEffect(() => {
     localStorage.setItem("transactions", JSON.stringify(transactions));
   }, [transactions]);
 
-  // Add transaction
+
   function addTransaction() {
 
     if (text.trim() === "" || amount === "") {
@@ -40,7 +40,7 @@ function App() {
     setType("income");
   }
 
-  // Delete transaction
+  
   function deleteTransaction(id) {
     const updated = transactions.filter(
       (transaction) => transaction.id !== id
@@ -48,7 +48,7 @@ function App() {
     setTransactions(updated);
   }
 
-  // Calculate balance
+
   const balance = transactions.reduce((total, transaction) => {
     return transaction.type === "income"
       ? total + transaction.amount
